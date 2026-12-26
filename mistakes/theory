@@ -152,30 +152,3 @@ class MyNumber {
         System.out.print(count);
     }
 }
-
-String str = "I'll be back";
-String[] words = str.split(" ");
-for (String word: words) {
-    System.out.println(word);
-}
-
-/*
-I'll
-be
-back
-*/
-
-пример
-import java.util.Scanner;
-
-class Example {
-    public static void main(String[] args) {
-        Scanner sc= new Scanner(System.in);
-        String str = sc.next();
-        String[] words = str.split(",");
-        for (String word: words) {
-            System.out.println(word);
-        }
-
-    }
-}

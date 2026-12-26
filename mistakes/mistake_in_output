@@ -67,3 +67,5 @@ System.out.printf("%s %s%n", f1, f2);
 
 Integer.MIN_VALUE - самое маленькое значение
 Integer.MAX_VALUE - это самое большое значение
+
+int[] arr= new int[a];

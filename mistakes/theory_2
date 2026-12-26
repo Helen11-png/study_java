@@ -1,0 +1,87 @@
+
+String str = "I'll be back";
+String[] words = str.split(" ");
+for (String word: words) {
+    System.out.println(word);
+}
+
+/*
+I'll
+be
+back
+*/
+
+пример
+import java.util.Scanner;
+
+class Example {
+    public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+        String str = sc.next();
+        String[] words = str.split(",");
+        for (String word: words) {
+            System.out.println(word);
+        }
+
+    }
+}
+
+
+Конспект: класс Arrays в Java
+Импорт
+java
+import java.util.Arrays;
+Основные методы
+1. Arrays.toString(arr) — массив в строку
+java
+int[] a = {1, 2, 3};
+System.out.println(Arrays.toString(a)); // [1, 2, 3]
+Без него System.out.println(a) печатает хеш-код вида [I@b800.
+
+2. Arrays.sort(arr) — сортировка
+java
+int[] a = {5, 10, 15, 4, 1};
+Arrays.sort(a); // [1, 4, 5, 10, 15]
+Сортирует на месте, ничего не возвращает.
+
+Часть массива: Arrays.sort(arr, from, to) — to не включается.
+
+Строки сортируются лексикографически.
+
+java
+Arrays.sort(arr, 3, 7); // сортирует индексы 3..6
+3. Arrays.equals(a, b) — сравнение содержимого
+java
+Arrays.equals(a, b); // true/false
+⚠️ Не a.equals(b) и не a == b — они сравнивают ссылки, а не содержимое (массив — ссылочный тип).
+
+4. Arrays.copyOf(arr, count) — копия
+java
+int[] copy = Arrays.copyOf(a, a.length); // полная копия
+int[] part = Arrays.copyOf(a, 3);        // первые 3 элемента
+Создаёт независимый массив. В отличие от b = a, который копирует только ссылку.
+
+java
+int[] b = a;                          // ссылка на тот же массив
+int[] c = Arrays.copyOf(a, a.length); // новый независимый массив
+a[3] = 1000; // изменится в b, но НЕ в c
+5. Arrays.copyOfRange(arr, from, to) — копия куска
+java
+int[] part = Arrays.copyOfRange(a, 2, 5); // индексы 2, 3, 4
+from включается, to не включается.
+
+Ключевые моменты
+Метод	Возвращает	Меняет массив
+toString	String	нет
+sort	void	да, на месте
+equals	boolean	нет
+copyOf	новый массив	нет
+copyOfRange	новый массив	нет
+Главные ловушки
+a == b и a.equals(b) сравнивают ссылки → для содержимого только Arrays.equals.
+
+b = a — это не копия, а вторая ссылка на тот же массив.
+
+Arrays.sort ничего не возвращает — нельзя arr = Arrays.sort(arr).
+
+Правая граница в sort(arr, from, to) и copyOfRange(arr, from, to) не включается.
